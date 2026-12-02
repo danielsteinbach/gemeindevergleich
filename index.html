@@ -208,7 +208,8 @@ footer p{margin:0 0 6px;font-size:15.5px;max-width:48em}
 
   <section class="txt" id="lesen">
     <h2>So liest du die Tabelle</h2>
-    <p>Der <b>Rang</b> zählt von oben: Rang 1 hat den höchsten Wert, nicht automatisch den besten. Ein hoher Wert kann je nach Kennzahl erfreulich, bedenklich oder einfach nur anders sein, etwa bei hohen Gebühren, wenn eine Gemeinde Wasser und Kanal selbst betreibt. Der Balken zeigt die Rangposition, nicht den Wert: Der Punkt steht dort, wo die Gemeinde unter allen Gemeinden der Gruppe liegt (ganz links der niedrigste, ganz rechts der höchste Wert). Der hellblaue Bereich ist die mittlere Hälfte der Gemeinden, der Strich markiert die Mitte (Median).</p>
+    <p>Der <b>Rang</b> zählt von oben: Rang 1 hat den höchsten Wert, nicht automatisch den besten. Ein hoher Wert kann je nach Kennzahl erfreulich, bedenklich oder einfach nur anders sein, etwa bei hohen Gebühren, wenn eine Gemeinde Wasser und Kanal selbst betreibt. Der Balken zeigt die Rangposition, nicht den Wert: Der Punkt steht dort, wo die Gemeinde unter allen Gemeinden der Gruppe liegt (ganz links der niedrigste, ganz rechts der höchste Wert). Der hellgrüne Bereich ist die mittlere Hälfte der Gemeinden, der Strich markiert die Mitte (Median).</p>
+    <p>Der <b>Median</b> ist der mittlere Wert einer Gruppe: Ordnet man alle Gemeinden nach ihrem Wert, liegt die Hälfte darunter und die Hälfte darüber. Er ist hier aussagekräftiger als der Durchschnitt, weil einzelne Gemeinden mit extremen Werten den Durchschnitt stark verschieben würden.</p>
         <details>
       <summary>Haushaltspotenzial (niederösterreichische Besonderheit)</summary>
       <p>Niederösterreich verlangt von seinen Gemeinden zusätzlich zur VRV 2015 das <b>Haushaltspotenzial</b>. Es misst den finanziellen Spielraum der laufenden Gebarung, ist also keine Vermögens- oder Eigenkapitalgröße. Nach § 67 Z 5 der NÖ Gemeindeordnung 1973 ist es die Differenz der wiederkehrenden Mittelaufbringungen abzüglich der wiederkehrenden Mittelverwendungen unter Berücksichtigung der entsprechenden Forderungen und Verbindlichkeiten. Die NÖ Gemeindehaushaltsverordnung unterscheidet ein jährliches Haushaltspotenzial, ein verfügbares Haushaltspotenzial, eines nach finanzwirksamen Rücklagen und das <b>kumulierte Haushaltspotenzial</b> als aufsummierten Endbestand.</p>
@@ -365,7 +366,7 @@ function render(r){
       :'<tr><th class="i"></th><th>Kennzahl</th><th>Wert</th><th>Median Gruppe</th><th>Median NÖ</th><th>Rang (1 = höchster Wert)</th><th class="pos">Position in der Gruppe</th></tr>';
     h+='<div class="groupbox"><h3>'+GTITLE[g]+'<button type="button" class="info" data-k="g_'+g+'" data-l="'+esc(GTITLE[g])+'" aria-expanded="false" aria-label="Erklärung zu '+esc(GTITLE[g])+'">i</button></h3><div class="tw"><table><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div></div>';
   });
-  h+='<p class="legend">Median: Hälfte der Gemeinden liegt darunter, Hälfte darüber. Balken = Rangposition, nicht der Wert: Hellblau = mittlere Hälfte '+(onlyNoe?'aller Gemeinden':'der Vergleichsgruppe')+', Punkt = gewählte Gemeinde. Rechnungsabschluss '+curY+'.</p>';
+  h+='<p class="legend">Median: Hälfte der Gemeinden liegt darunter, Hälfte darüber. Balken = Rangposition, nicht der Wert: Hellgrün = mittlere Hälfte '+(onlyNoe?'aller Gemeinden':'der Vergleichsgruppe')+', Punkt = gewählte Gemeinde. Rechnungsabschluss '+curY+'.</p>';
   out.innerHTML=h;
   var pf=document.getElementById("printfoot");if(pf)pf.querySelector(".pu").textContent=location.href.split("#")[0];
 }
